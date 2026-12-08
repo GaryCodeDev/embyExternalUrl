@@ -1,5 +1,5 @@
 > **维护分支说明**
-> 本项目是 [bpking1/embyExternalUrl](https://github.com/bpking1/embyExternalUrl) 的维护分支（fork），原作者已停止维护，现由 fuzhuolun 继续维护。原始项目的全部功劳归原作者 bpking1 所有。
+> 本项目是 [bpking1/embyExternalUrl](https://github.com/bpking1/embyExternalUrl) 的维护分支（fork），原作者已停止维护，现由 GaryCodeDev 继续维护。原始项目的全部功劳归原作者 bpking1 所有。
 
 [English](README.md) | [简体中文](README.zh-Hans.md)
 
