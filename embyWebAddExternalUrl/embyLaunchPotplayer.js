@@ -317,7 +317,7 @@
         let uri = isEmby ? "/emby/videos" : "/Items";
         let baseUrl = `${ApiClient._serverAddress}${uri}/${itemInfo.Id}`;
         let subPath = getSubPath(mediaSource);
-        let subUrl = subPath.length > 0 ? `${baseUrl}${subPath}?api_key=${accessToken}` : "";
+        let subUrl = subPath.length > 0 ? `${baseUrl}${subPath}?ApiKey=${accessToken}` : "";
         let streamUrl = `${baseUrl}/`;
         if (mediaSource.Path.startsWith("http") && localStorage.getItem(lsKeys.strmDirect) === "1") {
             streamUrl = decodeURIComponent(mediaSource.Path);
@@ -336,7 +336,7 @@
                 streamUrl += `Download`;
                 streamUrl += useRealFileName ? `/${fileName}` : "";
             }
-            streamUrl += `?api_key=${accessToken}&Static=true&MediaSourceId=${mediaSourceId}&DeviceId=${ApiClient._deviceId}`;
+            streamUrl += `?ApiKey=${accessToken}&Static=true&MediaSourceId=${mediaSourceId}&DeviceId=${ApiClient._deviceId}`;
         }
         let position = parseInt(itemInfo.UserData.PlaybackPositionTicks / 10000);
         let intent = await getIntent(mediaSource, position);
