@@ -1,5 +1,5 @@
 > **Maintained fork**
-> This project is a maintained fork of [bpking1/embyExternalUrl](https://github.com/bpking1/embyExternalUrl). The original author has stopped maintaining it, and it is now maintained by fuzhuolun. All credit for the original work goes to bpking1.
+> This project is a maintained fork of [bpking1/embyExternalUrl](https://github.com/bpking1/embyExternalUrl). The original author has stopped maintaining it, and it is now maintained by GaryCodeDev. All credit for the original work goes to bpking1.
 
 [English](README.md) | [简体中文](README.zh-Hans.md)
 
