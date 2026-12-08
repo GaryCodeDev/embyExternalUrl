@@ -4,7 +4,7 @@
 // @name:zh      embyLaunchPotplayer
 // @name:zh-CN   embyLaunchPotplayer
 // @namespace    http://tampermonkey.net/
-// @version      1.2.1
+// @version      1.2.2
 // @description  emby/jellfin launch external player
 // @description:zh-cn emby/jellfin call external player
 // @description:en  emby/jellfin to external player
@@ -54,7 +54,53 @@
         // isEmbyNoisyX: () => ApiClient.appVersion().includes('-'),
         isOthers: () => Object.entries(OS).filter(([key, val]) => key !== 'isOthers').every(([key, val]) => !val()),
     };
-    const playBtns = [
+    
+// Intercept the native Play / Resume button on the detail page and open PotPlayer instead.
+// Set to false to disable this behaviour and restore the built-in web player.
+// Alt+Click on Play / Resume always falls back to the built-in web player.
+// Rollback: set this to false, or revert the commit that added this block.
+const interceptNativePlay = true;
+
+// Native Jellyfin detail-page buttons (Jellyfin 12): .btnPlay (Play) and .btnResume (Resume).
+// Capture-phase listener on document runs before Jellyfin's own handlers;
+// stopPropagation() prevents the event from reaching the button and starting the web player.
+function interceptNativePlayButtons() {
+    if (!interceptNativePlay || !OS.isWindows()) {
+        return;
+    }
+
+    document.addEventListener("click", async function (e) {
+        if (!e.target || !e.target.closest) {
+            return;
+        }
+
+        const btn = e.target.closest(".detailPagePrimaryContainer .btnPlay, .detailPagePrimaryContainer .btnResume");
+        if (!btn) {
+            return;
+        }
+
+        // Alt+Click: fall back to the built-in web player
+        if (e.altKey) {
+            return;
+        }
+
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.stopImmediatePropagation) {
+            e.stopImmediatePropagation();
+        }
+
+        try {
+            await embyPot();
+        } catch (err) {
+            console.error("Failed to launch PotPlayer from native Play button:", err);
+        }
+    }, true);
+}
+
+interceptNativePlayButtons();
+
+const playBtns = [
         { id: "embyPot", title: "Potplayer", iconId: "icon-PotPlayer"
             , onClick: embyPot, osCheck: [OS.isWindows], },
         { id: "embyVlc", title: "VLC", iconId: "icon-VLC", onClick: embyVlc, },
